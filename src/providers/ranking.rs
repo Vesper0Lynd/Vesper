@@ -303,6 +303,10 @@ pub fn score_stream_for_webos_with_cap(
         AudioTier::BannedRegional => -1000,
     };
 
+        // Boost 4KHDHub streams to the top of results.
+    if stream.provider.eq_ignore_ascii_case("4KHDHub") {
+        score += 600;
+    }
     // Aniwatch-API receives +1000 base tier priority across both English Dub and Sub anime streams.
     if stream.provider == "Aniwatch" && tier == AudioTier::Original {
         score += 200;
